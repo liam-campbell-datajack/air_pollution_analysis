@@ -1,0 +1,110 @@
+                                         Data Structure for HoCHiMinh City 2017                                        1
+                                                                                 11:03 Wednesday, December 9, 2026
+
+                          Data Set Name        GP.HOCHIMINH2017       Observations          12
+                          Member Type          DATA                   Variables             14
+                          Engine               PARQUET                Indexes               0
+                          Created              12/09/2026 11:03:22    Deleted Observations  0
+                          Last Modified        12/09/2026 11:03:22    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                              Variables in Creation Order
+
+                                    #    Variable         Type    Len    Format
+
+                                    1    Site             Char     20
+                                    2    Parameter        Char     20
+                                    3    Date__LT_        Num       8    DATETIME20.
+                                    4    Year             Num       8
+                                    5    Month            Num       8
+                                    6    Day              Num       8
+                                    7    Hour             Num       8
+                                    8    NowCast_Conc_    Num       8
+                                    9    AQI              Num       8
+                                   10    AQI_Category     Char     40
+                                   11    Raw_Conc_        Num       8
+                                   12    Conc__Unit       Char      6
+                                   13    Duration         Char      6
+                                   14    QC_Name          Char     10
+
+                                      List Data for HCMC 2017 PM2.5 Concentrations                                     2
+                                                                                 11:03 Wednesday, December 9, 2026
+
+                                                                                                            Now
+                                                                                                           Cast_
+ S.No.    Site                Parameter                       Date__LT_    Year    Month    Day    Hour    Conc_    AQI
+
+    1     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:01:00:00    2017      12      1       1      30.5     90
+    2     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:02:00:00    2017      12      1       2      30.2     89
+    3     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:03:00:00    2017      12      1       3      24.6     77
+    4     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:04:00:00    2017      12      1       4      29.8     88
+    5     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:05:00:00    2017      12      1       5      39.9    112
+    6     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:06:00:00    2017      12      1       6      37.4    106
+    7     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:07:00:00    2017      12      1       7      32.7     94
+    8     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:08:00:00    2017      12      1       8      36.8    104
+    9     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:09:00:00    2017      12      1       9      46.9    129
+   10     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:10:00:00    2017      12      1      10      53.4    145
+   11     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:11:00:00    2017      12      1      11      55.2    150
+   12     Ho Chi Minh City    PM2.5 - Principal      01DEC2017:12:00:00    2017      12      1      12      57.6    152
+
+
+                                             Raw_    Conc_                QC_
+ S.No.    AQI_Category                      Conc_    _Unit    Duration    Name
+
+    1     Moderate                            35     UG/M3      1 Hr      Valid
+    2     Moderate                            30     UG/M3      1 Hr      Valid
+    3     Moderate                            19     UG/M3      1 Hr      Valid
+    4     Moderate                            35     UG/M3      1 Hr      Valid
+    5     Unhealthy for Sensitive Groups      50     UG/M3      1 Hr      Valid
+    6     Unhealthy for Sensitive Groups      35     UG/M3      1 Hr      Valid
+    7     Moderate                            28     UG/M3      1 Hr      Valid
+    8     Unhealthy for Sensitive Groups      41     UG/M3      1 Hr      Valid
+    9     Unhealthy for Sensitive Groups      57     UG/M3      1 Hr      Valid
+   10     Unhealthy for Sensitive Groups      60     UG/M3      1 Hr      Valid
+   11     Unhealthy for Sensitive Groups      57     UG/M3      1 Hr      Valid
+   12     Unhealthy                           60     UG/M3      1 Hr      Valid
+
+                                                         N = 12
+
+                                    Frequencies for Categorical Variables HCMC 2017                                    3
+                                                                                 11:03 Wednesday, December 9, 2026
+
+                                       Site                Frequency     Percent
+                                       -----------------------------------------
+                                       Ho Chi Minh City          12      100.00
+
+                                            QC_Name    Frequency     Percent
+                                            --------------------------------
+                                            Valid            12      100.00
+
+                                AQI_Category                      Frequency     Percent
+                                -------------------------------------------------------
+                                Moderate                                 5       41.67
+                                Unhealthy                                1        8.33
+                                Unhealthy for Sensitive Groups           6       50.00
+
+                                       Parameter            Frequency     Percent
+                                       ------------------------------------------
+                                       PM2.5 - Principal          12      100.00
+
+                                          Conc__Unit    Frequency     Percent
+                                          -----------------------------------
+                                          UG/M3               12      100.00
+
+                                           Duration    Frequency     Percent
+                                           ---------------------------------
+                                           1 Hr              12      100.00
+                                 Descriptive Statistics for Numeric Variables HCMC 2017                                4
+                                                                                 11:03 Wednesday, December 9, 2026
+
+     Variable          N    N Miss         Minimum            Mean          Median         Maximum         Std Dev
+     -------------------------------------------------------------------------------------------------------------
+     Raw_Conc_        12         0      19.0000000      42.2500000      38.0000000      60.0000000      14.0720548
+     NowCast_Conc_    12         0      24.6000000      39.5833333      37.1000000      57.6000000      11.1342088
+     AQI              12         0      77.0000000     111.3333333     105.0000000     152.0000000      26.3795145
+     -------------------------------------------------------------------------------------------------------------
+

@@ -1,0 +1,19 @@
+{
+  "_captured_run_id": "r_26be8441cd7c4de9b7f046718c71eec7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set GP.HOCHIMINH2016_2021_MASTER has 9 observations and 14 variables.",
+    "NOTE: There were 9 observations read from the data set GP.HOCHIMINH2016_2021_MASTER.",
+    "NOTE: The data set WORK.HOCHIMINH_MASTER_INTERMEDIATE has 9 observations and 14 variables.",
+    "NOTE: There were 9 observations read from the data set WORK.HOCHIMINH_MASTER_INTERMEDIATE."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

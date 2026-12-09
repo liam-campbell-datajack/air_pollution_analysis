@@ -1,0 +1,116 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows taken from data/HoChiMinhCity_PM2.5_2018_12_MTD.csv and the 2019 file (including its -999 and N/A rows), standing in for the merged master dataset */
+5          libname GP ".";
+NOTE: Library GP assigned path=..
+6
+7          data GP.HoCHiMinh2016_2021_Master;
+8          	infile datalines dlm=',' dsd truncover;
+9          	input Site :$20. Parameter :$20. Date__LT_ :datetime20. Year Month Day Hour
+10         	      NowCast_Conc_ AQI AQI_Category :$40. Raw_Conc_ Conc__Unit :$6. Duration :$6. QC_Name :$10.;
+11         	format Date__LT_ datetime20.;
+12         	datalines;
+22         ;
+23         run;
+NOTE: DATA GP.HOCHIMINH2016_2021_MASTER
+
+NOTE: Processing inline DATALINES (9 lines)
+
+NOTE: The data set GP.HOCHIMINH2016_2021_MASTER has 9 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24
+25         *-----------------Removing Invalid and Negative Values----------;
+26         data work.HoChiMinh_master_intermediate;
+27         	set GP.HoCHiMinh2016_2021_Master;
+28         	if Raw_Conc_ < 0 then Raw_Conc_ = '.';
+29         	if AQI < 0 then AQI = '.';
+30         	if NowCast_Conc_ < 0 then NowCast_Conc_='.';
+31         run;
+NOTE: DATA WORK.HOCHIMINH_MASTER_INTERMEDIATE
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      28:36   29:24   30:42
+
+NOTE: There were 9 observations read from the data set GP.HOCHIMINH2016_2021_MASTER.
+NOTE: The data set WORK.HOCHIMINH_MASTER_INTERMEDIATE has 9 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         ******Back FIlling Macro****************;
+34         %macro backfill(variable);
+35         retain help_&variable;
+36         if not missing(&variable)
+37         then help_&variable = &variable;
+38         else &variable = help_&variable;
+39         drop help_&variable;
+40         %mend;
+41
+42         data work.hochiminh2016_2021_missing_fixed;
+43         set work.HoChiMinh_master_intermediate;
+44         %backfill(Raw_Conc_);
+45         %backfill(AQI);
+46         %backfill(NowCast_Conc_);
+47         run;
+NOTE: DATA WORK.HOCHIMINH2016_2021_MISSING_FIXED
+
+
+NOTE: There were 9 observations read from the data set WORK.HOCHIMINH_MASTER_INTERMEDIATE.
+NOTE: The data set WORK.HOCHIMINH2016_2021_MISSING_FIXED has 9 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+48
+49         data GP.hochiminh2016_2021_cleaned;
+50         set work.hochiminh2016_2021_missing_fixed;
+51         if QC_Name='Missing' and Raw_Conc_^='.' and Raw_Conc_ >= 0 then QC_Name='Valid';
+52         if AQI >= 0   and AQI <= 50  and AQI_Category='N/A' then AQI_Category = 'Good';
+53         if AQI >= 51  and AQI <= 100 and AQI_Category='N/A' then AQI_Category = 'Moderate';
+54         if AQI >= 101 and AQI <= 150 and AQI_Category='N/A' then AQI_Category = 'Unhealthy for Sensitive Groups';
+55         if AQI >= 151 and AQI <= 200 and AQI_Category='N/A' then AQI_Category = 'Unhealthy';
+56         if AQI >= 201 and AQI <= 300 and AQI_Category='N/A' then AQI_Category = 'Very Unhealthy';
+57         if AQI >= 301 and AQI <= 500 and AQI_Category='N/A' then AQI_Category = 'Hazardous';
+58         run;
+NOTE: DATA GP.HOCHIMINH2016_2021_CLEANED
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      51:37
+
+NOTE: There were 9 observations read from the data set WORK.HOCHIMINH2016_2021_MISSING_FIXED.
+NOTE: The data set GP.HOCHIMINH2016_2021_CLEANED has 9 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+59
+60         *********************Analysing Categorical Variables***********;
+61
+62         title "Frequencies for Categorical Variables of Cleaned Dataset";
+63
+64         proc freq data=GP.hochiminh2016_2021_cleaned;
+65         	tables QC_Name AQI_Category Year/ nocum plots=(freqplot);
+66         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+67
+68         title "Frequencies for Categorical Variables of Cleaned Dataset";
+69
+70         proc freq data=GP.hochiminh2016_2021_cleaned;
+71         	tables  Site Parameter Duration Conc__Unit/ nocum;
+72         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+73
+74         *----------------------Analyze numerical variables-------------------;
+75         title "Descriptive Statistics for Numeric Variables of Cleaned Dataset";
+76
+77         proc means data=GP.hochiminh2016_2021_cleaned n nmiss min mean median max std;
+78         	var NowCast_Conc_ AQI Raw_Conc_;
+79         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+80
+81         title;

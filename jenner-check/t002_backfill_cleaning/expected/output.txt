@@ -1,0 +1,51 @@
+                                Frequencies for Categorical Variables of Cleaned Dataset                               1
+                                                                                 11:03 Wednesday, December 9, 2026
+
+                                                   The FREQ Procedure
+
+                                            QC_Name    Frequency     Percent
+                                            --------------------------------
+                                            Valid             9      100.00
+
+                                AQI_Category                      Frequency     Percent
+                                -------------------------------------------------------
+                                Good                                     2       22.22
+                                Moderate                                 2       22.22
+                                Unhealthy for Sensitive Groups           5       55.56
+
+                                             Year    Frequency     Percent
+                                             -----------------------------
+                                             2018           4       44.44
+                                             2019           5       55.56
+                                Frequencies for Categorical Variables of Cleaned Dataset                               2
+                                                                                 11:03 Wednesday, December 9, 2026
+
+                                                   The FREQ Procedure
+
+                                       Site                Frequency     Percent
+                                       -----------------------------------------
+                                       Ho Chi Minh City           9      100.00
+
+                                       Parameter            Frequency     Percent
+                                       ------------------------------------------
+                                       PM2.5 - Principal           9      100.00
+
+                                           Duration    Frequency     Percent
+                                           ---------------------------------
+                                           1 Hr               9      100.00
+
+                                          Conc__Unit    Frequency     Percent
+                                          -----------------------------------
+                                          UG/M3                9      100.00
+                            Descriptive Statistics for Numeric Variables of Cleaned Dataset                            3
+                                                                                 11:03 Wednesday, December 9, 2026
+
+                                                  The MEANS Procedure
+
+      Variable         N    N Miss         Minimum            Mean          Median         Maximum         Std Dev
+      ------------------------------------------------------------------------------------------------------------
+      NowCast_Conc_    9         0       9.9000000      28.9111111      40.2000000      40.2000000      13.7220119
+      AQI              9         0      41.0000000      86.6666667     112.0000000     112.0000000      31.0201547
+      Raw_Conc_        9         0      22.0000000      29.8888889      34.0000000      45.0000000       8.2529456
+      ------------------------------------------------------------------------------------------------------------
+

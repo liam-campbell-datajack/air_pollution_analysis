@@ -1,0 +1,58 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows taken from data/HoChiMinhCity_PM2.5_2017_12_MTD.csv, standing in for the PROC IMPORT step */
+5          libname GP ".";
+NOTE: Library GP assigned path=..
+6
+7          data GP.HoChiMinh2017;
+8          	infile datalines dlm=',' dsd truncover;
+9          	input Site :$20. Parameter :$20. Date__LT_ :datetime20. Year Month Day Hour
+10         	      NowCast_Conc_ AQI AQI_Category :$40. Raw_Conc_ Conc__Unit :$6. Duration :$6. QC_Name :$10.;
+11         	format Date__LT_ datetime20.;
+12         	datalines;
+25         ;
+26         run;
+NOTE: DATA GP.HOCHIMINH2017
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set GP.HOCHIMINH2017 has 12 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         ods noproctitle;
+29         ods select attributes position;
+30
+31         title 'Data Structure for HoCHiMinh City 2017';
+32         proc contents data=GP.HoChiMinh2017 order=varnum;
+33         run;
+NOTE: PROC CONTENTS data=GP.HOCHIMINH2017
+
+34
+35         proc print data=GP.HoChiMinh2017 (obs=15) obs="S.No." label n;
+36         	title 'List Data for HCMC 2017 PM2.5 Concentrations';
+37         run;
+NOTE: PROC PRINT data=GP.HOCHIMINH2017
+
+
+NOTE: There were 12 observations read from the data set GP.HOCHIMINH2017.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+38
+39         proc freq data=GP.HoChiMinh2017;
+40         	tables Site QC_Name AQI_Category Parameter Conc__Unit Duration / nocum;
+41         	title "Frequencies for Categorical Variables HCMC 2017";
+42         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+43
+44         proc means data=GP.HoChiMinh2017 n nmiss min mean median max std;
+45         	var Raw_Conc_ NowCast_Conc_ AQI;
+46         	title "Descriptive Statistics for Numeric Variables HCMC 2017";
+47         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
